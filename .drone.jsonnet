@@ -66,6 +66,9 @@ local macos_pipeline(name, environment, xcode_version = "12.2", osx_version = "c
             commands:
             [
                 'uname -a',
+                'set -xe',
+                'whoami',
+                'env',
                 'export LIBRARY=' + library,
                 './.drone/drone.sh',
             ]
