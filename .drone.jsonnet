@@ -95,6 +95,8 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
             environment: environment,
             commands:
             [
+                'echo $env:DRONE_STAGE_MACHINE', 
+                'env',
                 'cmd /C .drone\\\\drone.bat ' + library,
             ]
         }
