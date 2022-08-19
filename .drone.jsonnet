@@ -31,9 +31,8 @@ local linux_pipeline(name, image, environment, packages = "", sources = [], arch
             environment: environment,
             commands:
             [
-                'set -ex',
+                'set -e',
                 'uname -a',
-                'env',
                 'wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | apt-key add -',
             ] +
             (if sources != [] then [ ('apt-add-repository "' + source + '"') for source in sources ] else []) +
@@ -66,9 +65,6 @@ local macos_pipeline(name, environment, xcode_version = "12.2", osx_version = "c
             commands:
             [
                 'uname -a',
-                'set -xe',
-                'whoami',
-                'env',
                 'export LIBRARY=' + library,
                 './.drone/drone.sh',
             ]
@@ -95,8 +91,7 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
             environment: environment,
             commands:
             [
-                'echo $env:DRONE_STAGE_MACHINE', 
-                'env',
+                'echo $env:DRONE_STAGE_MACHINE',
                 'cmd /C .drone\\\\drone.bat ' + library,
             ]
         }
@@ -187,5 +182,3 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
         { TOOLSET: 'msvc-14.1', CXXSTD: '14,17,latest' },
     ),
 ]
-
-
