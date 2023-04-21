@@ -101,7 +101,7 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
 [
     linux_pipeline(
         "Linux 14.04 GCC 4.4 32/64",
-        "cppalliance/droneubuntu1404:test",
+        "cppalliance/droneubuntu1404:test2",
         { TOOLSET: 'gcc', COMPILER: 'g++-4.4', CXXSTD: '98,0x', ADDRMD: '32,64' },
         "g++-4.4-multilib",
         [ "ppa:ubuntu-toolchain-r/test" ],
@@ -109,7 +109,7 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
 
     linux_pipeline(
         "Linux 14.04 GCC 4.6 32/64",
-        "cppalliance/droneubuntu1404:test",
+        "cppalliance/droneubuntu1404:test2",
         { TOOLSET: 'gcc', COMPILER: 'g++-4.6', CXXSTD: '98,0x', ADDRMD: '32,64' },
         "g++-4.6-multilib",
         [ "ppa:ubuntu-toolchain-r/test" ],
@@ -117,7 +117,7 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
 
     linux_pipeline(
         "Linux 14.04 GCC 4.7 32/64",
-        "cppalliance/droneubuntu1404:test",
+        "cppalliance/droneubuntu1404:test2",
         { TOOLSET: 'gcc', COMPILER: 'g++-4.7', CXXSTD: '98,0x', ADDRMD: '32,64' },
         "g++-4.7-multilib",
         [ "ppa:ubuntu-toolchain-r/test" ],
@@ -125,13 +125,13 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
 
     linux_pipeline(
         "Linux 14.04 GCC 4.8* 32/64",
-        "cppalliance/droneubuntu1404:test",
+        "cppalliance/droneubuntu1404:test2",
         { TOOLSET: 'gcc', COMPILER: 'g++', CXXSTD: '03,11', ADDRMD: '32,64' },
     ),
 
     linux_pipeline(
         "Linux 14.04 GCC 4.9 32/64",
-        "cppalliance/droneubuntu1404:test",
+        "cppalliance/droneubuntu1404:test2",
         { TOOLSET: 'gcc', COMPILER: 'g++-4.9', CXXSTD: '03,11', ADDRMD: '32,64' },
         "g++-4.9-multilib",
         [ "ppa:ubuntu-toolchain-r/test" ],
