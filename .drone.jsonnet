@@ -441,17 +441,17 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
 
     macos_pipeline(
         "MacOS Xcode 14.3.1",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, xcode_version = "14.3.1", arch="arm64",
+        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, osx_version = "sonoma", xcode_version = "14.3.1", arch="arm64",
     ),
 
     macos_pipeline(
         "MacOS Xcode 15.4.0",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, xcode_version = "15.4.0", arch="arm64",
+        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, osx_version = "sonoma", xcode_version = "15.4.0", arch="arm64",
     ),
 
     macos_pipeline(
         "MacOS Xcode 16.2.0",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, xcode_version = "16.2.0", arch="arm64",
+        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, osx_version = "sonoma", xcode_version = "16.2.0", arch="arm64",
     ),
 
     # macos_pipeline(
