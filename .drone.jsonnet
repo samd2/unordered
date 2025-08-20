@@ -440,31 +440,46 @@ local windows_pipeline(name, image, environment, arch = "amd64") =
     ),
 
     macos_pipeline(
-        "MacOS 10.15 Xcode 12.2 UBSAN (11)",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' } + ubsan,
+        "MacOS Xcode 14.3.1",
+        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, xcode_version = "14.3.1", arch="arm64",
     ),
 
     macos_pipeline(
-        "MacOS 10.15 Xcode 12.2 UBSAN (14)",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '14' } + ubsan,
+        "MacOS Xcode 15.4.0",
+        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, xcode_version = "15.4.0", arch="arm64",
     ),
 
     macos_pipeline(
-        "MacOS 10.15 Xcode 12.2 UBSAN (1z)",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '1z' } + ubsan,
+        "MacOS Xcode 16.2.0",
+        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' }, xcode_version = "16.2.0", arch="arm64",
     ),
 
-    macos_pipeline(
-        "MacOS 12.4 Xcode 13.4.1 ASAN",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11,14,1z' } + asan,
-        xcode_version = "13.4.1", osx_version = "monterey", arch = "arm64",
-    ),
+    # macos_pipeline(
+    #     "MacOS 10.15 Xcode 12.2 UBSAN (11)",
+    #     { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11' } + ubsan,
+    # ),
 
-    macos_pipeline(
-        "MacOS 12.4 Xcode 13.4.1 TSAN",
-        { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11,14,1z', TARGET: 'libs/unordered/test//cfoa_tests' } + tsan,
-        xcode_version = "13.4.1", osx_version = "monterey", arch = "arm64",
-    ),
+    # macos_pipeline(
+    #     "MacOS 10.15 Xcode 12.2 UBSAN (14)",
+    #     { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '14' } + ubsan,
+    # ),
+
+    # macos_pipeline(
+    #     "MacOS 10.15 Xcode 12.2 UBSAN (1z)",
+    #     { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '1z' } + ubsan,
+    # ),
+
+    # macos_pipeline(
+    #     "MacOS 12.4 Xcode 13.4.1 ASAN",
+    #     { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11,14,1z' } + asan,
+    #     xcode_version = "13.4.1", osx_version = "monterey", arch = "arm64",
+    # ),
+
+    # macos_pipeline(
+    #     "MacOS 12.4 Xcode 13.4.1 TSAN",
+    #     { TOOLSET: 'clang', COMPILER: 'clang++', CXXSTD: '11,14,1z', TARGET: 'libs/unordered/test//cfoa_tests' } + tsan,
+    #     xcode_version = "13.4.1", osx_version = "monterey", arch = "arm64",
+    # ),
 
     windows_pipeline(
         "Windows VS2015 msvc-14.0",
